@@ -1,0 +1,26 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('batch_orders', function (Blueprint $table) {
+            // Menghapus index unik agar tidak terjadi error duplikat
+            $table->dropUnique(['order_number']);
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('batch_orders', function (Blueprint $table) {
+            $table->unique('order_number');
+        });
+    }
+};

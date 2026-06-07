@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
+use App\Models\GoodReceipt;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -73,5 +74,22 @@ class DatabaseSeeder extends Seeder
                 $userData // Data yang akan diinput atau diupdate
             );
         }
+
+        // ---------------------------------------------------------
+        // EKSEKUSI FACTORY GOOD RECEIPT
+        // ---------------------------------------------------------
+        // Membuat 15 Data Good Receipt, masing-masing dengan 3 Items
+        GoodReceipt::factory()
+            ->count(15)
+            ->hasItems(3)
+            ->create();
+
+        // ---------------------------------------------------------
+        // EKSEKUSI BATCH ORDER SEEDER
+        // ---------------------------------------------------------
+        // Memanggil seeder BatchOrder yang baru kita buat
+        $this->call([
+            BatchOrderSeeder::class,
+        ]);
     }
 }

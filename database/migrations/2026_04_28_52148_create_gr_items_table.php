@@ -12,25 +12,42 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('gr_items', function (Blueprint $table) {
+
             $table->id();
-            $table->foreignId('goods_receipt_id')->constrained('goods_receipts')->onDelete('cascade');
-            $table->foreignId('product_id')->constrained('products');
-            $table->foreignId('po_item_id')->nullable()->constrained('po_items');
-            $table->decimal('quantity', 15, 2);
-            $table->decimal('accepted_quantity', 15, 2)->nullable();
-            $table->decimal('rejected_quantity', 15, 2)->default(0);
-            $table->string('batch_no');
-            $table->string('storage_location');
-            $table->string('rack_position')->nullable();
-            $table->date('production_date')->nullable();
-            $table->date('expiry_date')->nullable();
-            $table->string('qc_status')->default('Pending');
-            $table->text('qc_notes')->nullable();
+
+            // Relasi ke header GR
+            $table->foreignId('good_receipt_id')
+                  ->constrained('good_receipts')
+                  ->cascadeOnDelete();
+
+            // Product
+            $table->string('product')->nullable();
+            $table->string('material_name')->nullable();
+
+            // Quantity
+            $table->decimal('qty', 12, 2)->default(0);
+
+            // Storage
+            $table->string('location')->nullable();
+            $table->string('batch')->nullable();
+
+            // Temperature per item
+            $table->decimal('temperature', 5, 2)->nullable();
+
+            // Expired Date
+            $table->date('expired_date')->nullable();
+
+            // Notes
+            $table->text('remarks')->nullable();
+
             $table->timestamps();
         });
     }
 
-    public function down()
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
     {
         Schema::dropIfExists('gr_items');
     }

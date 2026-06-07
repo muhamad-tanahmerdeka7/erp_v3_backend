@@ -13,142 +13,266 @@
 
 namespace App\Models{
 /**
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\GoodsIssue> $goodsIssues
- * @property-read int|null $goods_issues_count
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CostCenter newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CostCenter newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|CostCenter query()
+ * @property int $id
+ * @property string $order_number
+ * @property string $material
+ * @property string $plant
+ * @property string $product
+ * @property numeric $quantity
+ * @property string $uom
+ * @property \Illuminate\Support\Carbon $date_production
+ * @property string $status
+ * @property string|null $batch_number
+ * @property string|null $expired_date
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Database\Factories\BatchOrderFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder whereBatchNumber($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder whereDateProduction($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder whereExpiredDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder whereMaterial($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder whereOrderNumber($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder wherePlant($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder whereProduct($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder whereQuantity($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder whereStatus($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder whereUom($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|BatchOrder whereUpdatedAt($value)
  */
-	class CostCenter extends \Eloquent {}
+	class BatchOrder extends \Eloquent {}
 }
 
 namespace App\Models{
 /**
- * @property-read \App\Models\GoodsIssue|null $goodsIssue
- * @property-read \App\Models\Product|null $product
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GiItem newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GiItem newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GiItem query()
+ * @property int $id
+ * @property string|null $production_date
+ * @property string $order
+ * @property string|null $material
+ * @property string|null $product
+ * @property string|null $in_coming
+ * @property numeric $total_qty
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|DocumentOrder newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|DocumentOrder newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|DocumentOrder query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|DocumentOrder whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|DocumentOrder whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|DocumentOrder whereInComing($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|DocumentOrder whereMaterial($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|DocumentOrder whereOrder($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|DocumentOrder whereProduct($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|DocumentOrder whereProductionDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|DocumentOrder whereTotalQty($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|DocumentOrder whereUpdatedAt($value)
  */
-	class GiItem extends \Eloquent {}
+	class DocumentOrder extends \Eloquent {}
 }
 
 namespace App\Models{
 /**
- * @property-read \App\Models\User|null $approvedBy
- * @property-read \App\Models\CostCenter|null $costCenter
- * @property-read \App\Models\User|null $createdBy
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\GiItem> $items
+ * @property int $id
+ * @property string $issue_number
+ * @property string $warehouse
+ * @property string|null $vehicle_code
+ * @property string|null $license_plate
+ * @property string $issue_date
+ * @property string|null $notes
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\GoodIssueItem> $items
  * @property-read int|null $items_count
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodsIssue newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodsIssue newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodsIssue query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssue newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssue newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssue query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssue whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssue whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssue whereIssueDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssue whereIssueNumber($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssue whereLicensePlate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssue whereNotes($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssue whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssue whereVehicleCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssue whereWarehouse($value)
  */
-	class GoodsIssue extends \Eloquent {}
+	class GoodIssue extends \Eloquent {}
 }
 
 namespace App\Models{
 /**
- * @property-read \App\Models\User|null $createdBy
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\GrItem> $items
+ * @property int $id
+ * @property int $good_issue_id
+ * @property string $material_name
+ * @property string|null $batch
+ * @property string|null $location
+ * @property numeric $qty
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \App\Models\GoodIssue $goodIssue
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssueItem newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssueItem newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssueItem query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssueItem whereBatch($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssueItem whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssueItem whereGoodIssueId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssueItem whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssueItem whereLocation($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssueItem whereMaterialName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssueItem whereQty($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodIssueItem whereUpdatedAt($value)
+ */
+	class GoodIssueItem extends \Eloquent {}
+}
+
+namespace App\Models{
+/**
+ * @property int $id
+ * @property string $gr_number
+ * @property string|null $order_reference
+ * @property string|null $production_date
+ * @property string|null $delivery_date
+ * @property string|null $posting_date
+ * @property string|null $vehicle_code
+ * @property string|null $license_plate
+ * @property string|null $driver_name
+ * @property string|null $warehouse
+ * @property string|null $material_document
+ * @property string|null $logistic_pic
+ * @property numeric|null $temperature_1
+ * @property numeric|null $temperature_2
+ * @property numeric|null $temperature_3
+ * @property string|null $remarks
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\GoodReceiptItem> $items
  * @property-read int|null $items_count
- * @property-read \App\Models\PurchaseOrder|null $purchaseOrder
- * @property-read \App\Models\User|null $qcCheckedBy
- * @property-read \App\Models\Supplier|null $supplier
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodsReceipt newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodsReceipt newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodsReceipt query()
+ * @method static \Database\Factories\GoodReceiptFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereDeliveryDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereDriverName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereGrNumber($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereLicensePlate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereLogisticPic($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereMaterialDocument($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereOrderReference($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt wherePostingDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereProductionDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereRemarks($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereTemperature1($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereTemperature2($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereTemperature3($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereUpdatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereVehicleCode($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceipt whereWarehouse($value)
  */
-	class GoodsReceipt extends \Eloquent {}
+	class GoodReceipt extends \Eloquent {}
 }
 
 namespace App\Models{
 /**
- * @property-read \App\Models\GoodsReceipt|null $goodsReceipt
- * @property-read \App\Models\PoItem|null $poItem
- * @property-read \App\Models\Product|null $product
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrItem newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrItem newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|GrItem query()
+ * @property int $id
+ * @property int $good_receipt_id
+ * @property string|null $product
+ * @property string|null $material_name
+ * @property numeric $qty
+ * @property string|null $location
+ * @property string|null $batch
+ * @property numeric|null $temperature
+ * @property string|null $expired_date
+ * @property string|null $remarks
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
+ * @property-read \App\Models\GoodReceipt $goodReceipt
+ * @method static \Database\Factories\GoodReceiptItemFactory factory($count = null, $state = [])
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem whereBatch($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem whereExpiredDate($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem whereGoodReceiptId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem whereLocation($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem whereMaterialName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem whereProduct($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem whereQty($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem whereRemarks($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem whereTemperature($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|GoodReceiptItem whereUpdatedAt($value)
  */
-	class GrItem extends \Eloquent {}
+	class GoodReceiptItem extends \Eloquent {}
 }
 
 namespace App\Models{
 /**
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\GrItem> $goodsReceiptItems
- * @property-read int|null $goods_receipt_items_count
- * @property-read \App\Models\Product|null $product
- * @property-read \App\Models\PurchaseOrder|null $purchaseOrder
- * @method static \Illuminate\Database\Eloquent\Builder<static>|PoItem newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|PoItem newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|PoItem query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Material newModelQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Material newQuery()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Material query()
  */
-	class PoItem extends \Eloquent {}
+	class Material extends \Eloquent {}
 }
 
 namespace App\Models{
 /**
- * @property-read mixed $available_stock
- * @property-read mixed $blocked_stock
- * @property-read mixed $total_stock
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\Stock> $stocks
- * @property-read int|null $stocks_count
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Product newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Product newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Product query()
- */
-	class Product extends \Eloquent {}
-}
-
-namespace App\Models{
-/**
- * @property-read \App\Models\User|null $approvedBy
- * @property-read \App\Models\User|null $createdBy
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\GoodsReceipt> $goodsReceipts
- * @property-read int|null $goods_receipts_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\PoItem> $items
- * @property-read int|null $items_count
- * @property-read \App\Models\Supplier|null $supplier
+ * @property int $id
+ * @property string $order_number
+ * @property string $material
+ * @property string $plant
+ * @property string|null $product
+ * @property numeric $in_coming
+ * @property string $uom
+ * @property string $date_production
+ * @property string|null $ppic_number
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder whereDateProduction($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder whereInComing($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder whereMaterial($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder whereOrderNumber($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder wherePlant($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder wherePpicNumber($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder whereProduct($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder whereUom($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|PurchaseOrder whereUpdatedAt($value)
  */
 	class PurchaseOrder extends \Eloquent {}
 }
 
 namespace App\Models{
 /**
+ * @property int $id
+ * @property string $name
+ * @property string $display_name
+ * @property string|null $description
+ * @property \Illuminate\Support\Carbon|null $created_at
+ * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\User> $users
  * @property-read int|null $users_count
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Role newModelQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Role newQuery()
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Role query()
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role whereCreatedAt($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role whereDescription($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role whereDisplayName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role whereId($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role whereName($value)
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Role whereUpdatedAt($value)
  */
 	class Role extends \Eloquent {}
-}
-
-namespace App\Models{
-/**
- * @property-read \App\Models\Product|null $product
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Stock newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Stock newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Stock query()
- */
-	class Stock extends \Eloquent {}
-}
-
-namespace App\Models{
-/**
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\GoodsReceipt> $goodsReceipts
- * @property-read int|null $goods_receipts_count
- * @property-read \Illuminate\Database\Eloquent\Collection<int, \App\Models\PurchaseOrder> $purchaseOrders
- * @property-read int|null $purchase_orders_count
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Supplier newModelQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Supplier newQuery()
- * @method static \Illuminate\Database\Eloquent\Builder<static>|Supplier query()
- */
-	class Supplier extends \Eloquent {}
 }
 
 namespace App\Models{
@@ -169,7 +293,7 @@ namespace App\Models{
  * @property \Illuminate\Support\Carbon|null $updated_at
  * @property-read \Illuminate\Notifications\DatabaseNotificationCollection<int, \Illuminate\Notifications\DatabaseNotification> $notifications
  * @property-read int|null $notifications_count
- * @property-read \App\Models\Role|null $role
+ * @property-read \App\Models\Role $role
  * @property-read \Illuminate\Database\Eloquent\Collection<int, \Laravel\Sanctum\PersonalAccessToken> $tokens
  * @property-read int|null $tokens_count
  * @method static \Database\Factories\UserFactory factory($count = null, $state = [])
